@@ -98,10 +98,10 @@ if (isset($_GET['id'])) {
                 <?php if ($product): ?>
                 <form method="post" action="cart-add.php" class="d-inline">
                   <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
-                  <button type="submit" class="btn btn-lg btn-dark btn-ecomm px-5 py-3 col-lg-6"><i class="bi bi-basket2 me-2"></i>Thêm vào giỏ</button>
+                   <button type="submit" class="btn btn-lg btn-dark btn-ecomm px-5 py-3 col-lg-6"><i class="bi bi-basket2 me-2"></i>Add to Cart</button>
                 </form>
                 <?php endif; ?>
-                <a href="wishlist.php?id=<?php echo $product ? $product['id'] : ''; ?>" class="btn btn-lg btn-outline-dark btn-ecomm px-5 py-3"><i class="bi bi-suit-heart me-2"></i>Yêu thích</a>
+                 <a href="wishlist.php?id=<?php echo $product ? $product['id'] : ''; ?>" class="btn btn-lg btn-outline-dark btn-ecomm px-5 py-3"><i class="bi bi-suit-heart me-2"></i>Wishlist</a>
               </div>
             </div>
           </div>
