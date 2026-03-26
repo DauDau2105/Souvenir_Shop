@@ -1,41 +1,26 @@
 <?php
-include 'config/database.php';
+session_start();
+
 $register_success = false;
 $register_error = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $phone = trim($_POST['phone']);
-    $password = $_POST['password'];
 
-    // Validate
-    if (empty($name) || empty($email) || empty($phone) || empty($password)) {
-        $register_error = 'Please fill in all required fields.';
-    } else {
-        try {
-            // Check if email already exists
-            $stmt = $conn->prepare("SELECT id FROM users WHERE email = :email");
-            $stmt->bindParam(':email', $email);
-            $stmt->execute();
-            if ($stmt->fetch()) {
-                $register_error = 'Email is already in use.';
-            } else {
-                // Hash password
-                $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-                // Insert new user
-                $stmt = $conn->prepare("INSERT INTO users (name, email, phone, password) VALUES (:name, :email, :phone, :password)");
-                $stmt->bindParam(':name', $name);
-                $stmt->bindParam(':email', $email);
-                $stmt->bindParam(':phone', $phone);
-                $stmt->bindParam(':password', $hashed_password);
-                $stmt->execute();
-                $register_success = true;
-            }
-        } catch(PDOException $e) {
-            $register_error = 'Error: ' . $e->getMessage();
-        }
-    }
+if (isset($_SESSION['register_success'])) {
+    $register_success = true;
+    unset($_SESSION['register_success']);
 }
+
+if (isset($_SESSION['register_error'])) {
+    $register_error = $_SESSION['register_error'];
+    unset($_SESSION['register_error']);
+}
+
+$old_name = isset($_SESSION['old_name']) ? $_SESSION['old_name'] : '';
+$old_email = isset($_SESSION['old_email']) ? $_SESSION['old_email'] : '';
+$old_phone = isset($_SESSION['old_phone']) ? $_SESSION['old_phone'] : '';
+
+unset($_SESSION['old_name']);
+unset($_SESSION['old_email']);
+unset($_SESSION['old_phone']);
 ?>
 <?php include 'header.php'; ?>
 <div class="page-content">
@@ -63,26 +48,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               <?php elseif ($register_error): ?>
                 <div class="alert alert-danger"><?php echo $register_error; ?></div>
               <?php endif; ?>
-              <form method="post" action="">
+              <form method="post" action="register-process.php">
                 <div class="row g-4">
                   <div class="col-12">
                     <label for="name" class="form-label">Full Name</label>
-                    <input type="text" class="form-control rounded-0" id="name" name="name" required value="<?php echo isset($_POST['name']) ? htmlspecialchars($_POST['name']) : ''; ?>">
+                    <input type="text" class="form-control rounded-0" id="name" name="name" required value="<?php echo htmlspecialchars($old_name); ?>" oninvalid="this.setCustomValidity('Please enter your full name')" oninput="this.setCustomValidity('')">
                   </div>
                   <div class="col-12">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control rounded-0" id="email" name="email" required value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>">
+                    <input type="email" class="form-control rounded-0" id="email" name="email" required value="<?php echo htmlspecialchars($old_email); ?>" oninvalid="this.setCustomValidity('Please enter a valid email address')" oninput="this.setCustomValidity('')">
                   </div>
                   <div class="col-12">
                     <label for="phone" class="form-label">Phone Number</label>
-                    <input type="text" class="form-control rounded-0" id="phone" name="phone" required value="<?php echo isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : ''; ?>">
+                    <input type="text" class="form-control rounded-0" id="phone" name="phone" required value="<?php echo htmlspecialchars($old_phone); ?>" oninvalid="this.setCustomValidity('Please enter your phone number')" oninput="this.setCustomValidity('')">
                   </div>
                   <div class="col-12">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control rounded-0" id="password" name="password" required>
+                    <div class="input-group">
+                      <input type="password" class="form-control rounded-0" id="password" name="password" required autocomplete="off" oninvalid="this.setCustomValidity('Please enter your password')" oninput="this.setCustomValidity('')">
+                      <button class="btn btn-outline-secondary rounded-0" type="button" id="togglePasswordBtn">
+                        <i class="bi bi-eye-slash" id="togglePasswordIcon"></i>
+                      </button>
+                      <button class="btn btn-outline-secondary dropdown-toggle rounded-0" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="passwordSuggestBtn">
+                        <i class="bi bi-key"></i>
+                      </button>
+                      <ul class="dropdown-menu dropdown-menu-end rounded-0 p-2 shadow-sm" style="width: 280px; z-index: 1050;">
+                        <li><a class="dropdown-item py-2" href="javascript:;" onclick="chooseCustomPassword()">
+                           <i class="bi bi-keyboard me-2"></i>Type my own password
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item py-2" href="javascript:;" onclick="generateStrongPassword()">
+                           <i class="bi bi-shield-lock me-2"></i>Use strong password
+                           <div id="strongPasswordPreview" class="text-muted small mt-1" style="word-break: break-all;"></div>
+                        </a></li>
+                      </ul>
+                    </div>
+                    <!-- Password Strength Indicator -->
+                    <div class="progress mt-2 rounded-0" style="height: 5px; display: none;" id="passwordStrengthContainer">
+                      <div class="progress-bar" role="progressbar" id="passwordStrengthBar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <small id="passwordStrengthText" class="text-muted" style="display: none;">Strength: <strong id="passwordStrengthValue">0</strong>/100</small>
+                    
+                    <!-- Password Entropy Indicator -->
+                    <div class="progress mt-2 rounded-0" style="height: 5px; display: none;" id="passwordEntropyContainer">
+                      <div class="progress-bar bg-info" role="progressbar" id="passwordEntropyBar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <small id="passwordEntropyText" class="text-muted" style="display: none;">Entropy Score: <strong id="passwordEntropyValue">0</strong></small>
+
+                    <!-- AI Score Indicator -->
+                    <div class="progress mt-2 rounded-0" style="height: 5px; display: none;" id="passwordAIContainer">
+                      <div class="progress-bar bg-purple" role="progressbar" id="passwordAIBar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <small id="passwordAIText" class="text-muted" style="display: none;">AI Score: <strong id="passwordAIValue">0</strong>/100</small>
                   </div>
                   <div class="col-12">
-                    <button type="submit" class="btn btn-dark rounded-0 btn-ecomm w-100">Register</button>
+                    <button type="submit" class="btn btn-dark rounded-0 btn-ecomm w-100">REGISTER</button>
                   </div>
                   <div class="col-12 text-center">
                     <p class="mb-0 rounded-0 w-100">Already have an account? <a href="authentication-login.php" class="text-danger">Login</a></p>
@@ -97,3 +117,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </section>
 </div>
 <?php include 'footer.php'; ?>
+<script src="assets/js/password-strength.js?v=<?php echo time(); ?>"></script>

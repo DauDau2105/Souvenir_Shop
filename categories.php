@@ -3,14 +3,14 @@
 include 'header.php';
 include_once 'config/database.php';
 
-// Lấy danh sách danh mục
+// Get category list
 $cat_stmt = $conn->query('SELECT * FROM categories ORDER BY name ASC');
 $categories = $cat_stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Lấy category_id từ URL nếu có
+// Get category_id from URL if exists
 $category_id = isset($_GET['category_id']) ? intval($_GET['category_id']) : 0;
 
-// Lấy sản phẩm theo danh mục nếu có, nếu không lấy tất cả
+// Get products by category if exists, else get all
 if ($category_id > 0) {
     $prod_stmt = $conn->prepare('SELECT * FROM products WHERE category_id = ? ORDER BY created_at DESC');
     $prod_stmt->execute([$category_id]);
@@ -129,15 +129,15 @@ $products = $prod_stmt->fetchAll(PDO::FETCH_ASSOC);
                                 </label>
                               </div>
                               <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Teddy House" id="chekBrand9">
+                                <input class="form-check-input" type="checkbox" value="Souvenir House" id="chekBrand9">
                                 <label class="form-check-label" for="chekBrand9">
-                                  <span>Teddy House</span>
+                                  <span>Souvenir House</span>
                                 </label>
                               </div>
                               <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Vermont Teddy Bear" id="chekBrand10">
+                                <input class="form-check-input" type="checkbox" value="Vermont Souvenir" id="chekBrand10">
                                 <label class="form-check-label" for="chekBrand10">
-                                  <span>Vermont Teddy Bear</span>
+                                  <span>Vermont Souvenir</span>
                                 </label>
                               </div>
                              </div>

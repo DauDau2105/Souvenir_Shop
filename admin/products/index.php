@@ -33,7 +33,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?php echo $prod['id']; ?></td>
                     <td><img src="../../assets/images/product-images/<?php echo htmlspecialchars($prod['thumbnail']); ?>" style="width:60px;height:60px;object-fit:cover" alt=""></td>
                     <td><?php echo htmlspecialchars($prod['name']); ?></td>
-                    <td><?php echo number_format($prod['price'],0,',','.'); ?>$</td>
+                    <td>$<?php echo number_format($prod['price'], 2); ?></td>
                     <td>
                         <?php if (!empty($prod['category_name'])): ?>
                             <a href="../categories/edit.php?id=<?php echo $prod['category_id']; ?>">
@@ -46,8 +46,8 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?php echo $prod['stock']; ?></td>
                     <td><?php echo $prod['created_at']; ?></td>
                     <td>
-                        <a href="edit.php?id=<?php echo $prod['id']; ?>" class="btn btn-sm btn-warning">Sửa</a>
-                        <a href="delete.php?id=<?php echo $prod['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc muốn xóa?');">Xóa</a>
+                        <a href="edit.php?id=<?php echo $prod['id']; ?>" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="delete.php?id=<?php echo $prod['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete?');">Delete</a>
                     </td>
                 </tr>
             <?php endforeach; ?>

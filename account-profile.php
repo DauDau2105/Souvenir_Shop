@@ -3,10 +3,10 @@
 <?php
 session_start();
 if (isset($_GET['action']) && $_GET['action'] === 'logout') {
-    // Xóa tất cả session
+    // Clear all sessions
     session_unset();
     session_destroy();
-    // Chuyển hướng đến trang đăng nhập với tham số thông báo
+    // Redirect to login page with notification parameter
     header('Location: authentication-login.php?logout=1');
     exit();
 }

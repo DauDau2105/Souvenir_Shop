@@ -3,33 +3,32 @@ session_start();
 include 'header.php';
 include_once 'config/database.php';
 
-// Lấy giỏ hàng
+// Get cart
 $cart = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
 
-// Xử lý đặt hàng
+// Process checkout
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($cart)) {
     $name = trim($_POST['name'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
     $address = trim($_POST['address'] ?? '');
     $email = trim($_POST['email'] ?? '');
     if ($name && $phone && $address) {
-            // Tính tổng tiền
+            // Calculate total
             $total_amount = 0;
             foreach ($cart as $item) {
                 $total_amount += $item['price'] * $item['qty'];
             }
-            // Tạo đơn hàng (sử dụng đúng tên cột bảng orders)
-            $note = "Tên: $name\nSĐT: $phone\nĐịa chỉ: $address\nEmail: $email";
+            $note = "Name: $name\nPhone: $phone\nAddress: $address\nEmail: $email";
             $stmt = $conn->prepare('INSERT INTO orders (user_id, note, status, total, created_at) VALUES (?, ?, ?, ?, NOW())');
             $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
             $stmt->execute([$user_id, $note, 'Preparing your order', $total_amount]);
         $order_id = $conn->lastInsertId();
-        // Thêm sản phẩm vào đơn hàng
+        // Add items to order
         $item_stmt = $conn->prepare('INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)');
         foreach ($cart as $item) {
             $item_stmt->execute([$order_id, $item['id'], $item['qty'], $item['price']]);
         }
-        // Xóa giỏ hàng
+        // Clear cart
         unset($_SESSION['cart']);
         $success = true;
     } else {
@@ -85,14 +84,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($cart)) {
       <?php $total = 0; foreach ($cart as $item): $total += $item['price'] * $item['qty']; ?>
       <tr>
         <td><?php echo htmlspecialchars($item['name']); ?></td>
-        <td><?php echo number_format($item['price'],0,',','.'); ?>₫</td>
+        <td>$<?php echo number_format($item['price'], 2); ?></td>
         <td><?php echo $item['qty']; ?></td>
-        <td><?php echo number_format($item['price'] * $item['qty'],0,',','.'); ?>₫</td>
+        <td>$<?php echo number_format($item['price'] * $item['qty'], 2); ?></td>
       </tr>
       <?php endforeach; ?>
       <tr>
         <td colspan="3" class="text-end fw-bold">Total</td>
-        <td class="fw-bold text-danger"><?php echo number_format($total,0,',','.'); ?>₫</td>
+        <td class="fw-bold text-danger">$<?php echo number_format($total, 2); ?></td>
       </tr>
     </tbody>
   </table>

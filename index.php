@@ -26,15 +26,15 @@
             <div class="row d-flex align-items-center">
               <div class="col d-none d-lg-flex justify-content-center">
                 <div class="">
-                  <h3 class="h3 fw-light text-white fw-bold">New Teddy Bear Arrivals</h3>
-                  <h1 class="h1 text-white fw-bold">Piggy Teddy Bear</h1>
+                  <h3 class="h3 fw-light text-white fw-bold">New Souvenir Arrivals</h3>
+                  <h1 class="h1 text-white fw-bold">green dinosaur</h1>
                   <p class="text-white fw-bold"><i>Discount up to 25%</i></p>
                   <div class=""><a class="btn btn-dark btn-ecomm" href="shop-grid.html">Buy Now</a>
                   </div>
                 </div>
               </div>
               <div class="col">
-                <img src="assets/images/sliders/Pig.jpg" class="img-fluid" alt="Gấu Heo Bánh Mì">
+                <img src="assets/images/sliders/1.jpg" class="img-fluid" alt="Piggy Bread Souvenir">
               </div>
             </div>
           </div>
@@ -42,15 +42,15 @@
             <div class="row d-flex align-items-center">
               <div class="col d-none d-lg-flex justify-content-center">
                 <div class="">
-                  <h3 class="h3 fw-light text-white fw-bold">Hottest Teddy Bear</h3>
-                  <h1 class="h1 text-white fw-bold">Duck Teddy Bear</h1>
+                  <h3 class="h3 fw-light text-white fw-bold">Hottest Souvenir</h3>
+                  <h1 class="h1 text-white fw-bold">wooden camera</h1>
                   <p class="text-white fw-bold"><i>Discount up to 35%</i></p>
                   <div class=""> <a class="btn btn-dark btn-ecomm" href="shop-grid.html">Buy Now</a>
                   </div>
                 </div>
               </div>
               <div class="col">
-                <img src="assets/images/sliders/Duck1.jpg" class="img-fluid" alt="Duck Teddy Bear" >
+                <img src="assets/images/sliders/2.jpg" class="img-fluid" alt="Duck Souvenir" >
               </div>
             </div>
           </div>
@@ -58,15 +58,15 @@
             <div class="row d-flex align-items-center">
               <div class="col d-none d-lg-flex justify-content-center">
                 <div class="">
-                  <h3 class="h3 fw-light text-white fw-bold">Teddy Bear for Kids</h3>
-                  <h1 class="h1 text-white fw-bold">Pikachu Teddy Bear</h1>
+                  <h3 class="h3 fw-light text-white fw-bold">Souvenir for Kids</h3>
+                  <h1 class="h1 text-white fw-bold">Doraemon</h1>
                   <p class="text-white fw-bold"><i>Discount up to 15%</i></p>
                   <div class=""><a class="btn btn-dark btn-ecomm" href="shop-grid.html">Buy Now</a>
                   </div>
                 </div>
               </div>
               <div class="col">
-                <img src="assets/images/sliders/Pikachu1.jpg" class="img-fluid" alt="Gấu Bông Pikachu">
+                <img src="assets/images/sliders/3.jpg" class="img-fluid" alt="Pikachu Souvenir">
               </div>
             </div>
           </div>
@@ -74,15 +74,15 @@
             <div class="row d-flex align-items-center">
               <div class="col d-none d-lg-flex justify-content-center">
                 <div class="">
-                  <h3 class="h3 fw-light text-dark fw-bold">Special Teddy Bear</h3>
-                  <h1 class="h1 text-dark fw-bold">SnowBall Teddy Bear</h1>
+                  <h3 class="h3 fw-light text-dark fw-bold">Special Souvenir</h3>
+                  <h1 class="h1 text-dark fw-bold">bat</h1>
                   <p class="text-dark fw-bold"><i>Discount up to 45%</i></p>
                   <div class=""><a class="btn btn-dark btn-ecomm" href="shop-grid.html">Buy Now</a>
                   </div>
                 </div>
               </div>
               <div class="col">
-                <img src="assets/images/sliders/Snowball2.jpg" class="img-fluid" alt="Gấu Bông SnowBall">
+                <img src="assets/images/sliders/4.jpg" class="img-fluid" alt="SnowBall Souvenir">
               </div>
             </div>
           </div>
@@ -91,14 +91,14 @@
               <div class="col d-none d-lg-flex justify-content-center">
                 <div class="">
                   <h3 class="h3 fw-light text-white fw-bold">Special Offer</h3>
-                  <h1 class="h1 text-white fw-bold">Capybara Teddy Bear</h1>
+                  <h1 class="h1 text-white fw-bold">Na Tra</h1>
                   <p class="text-white fw-bold"><i>Discount up to 24%</i></p>
                   <div class=""><a class="btn btn-dark btn-ecomm" href="shop-grid.html">Buy Now</a>
                   </div>
                 </div>
               </div>
               <div class="col">
-                <img src="assets/images/sliders/Capy1.jpg" class="img-fluid" alt="Gấu Bông Capybara">
+                <img src="assets/images/sliders/5.jpg" class="img-fluid" alt="Na Tra">
               </div>
             </div>
           </div>
@@ -208,12 +208,12 @@
                       
                     </div>
                     <a href="product-details.php">
-                      <img src="assets/images/best-sellar/lena.png" class="card-img-top" alt="Best Seller Teddy Bear" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
+                      <img src="assets/images/best-sellar/lena.png" class="card-img-top" alt="Best Seller Souvenir" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
                     </a>
                   </div>
                   <div class="card-body">
                     <div class="product-info text-center">
-                      <h6 class="mb-1 fw-bold product-name">Teddy bear lena cake</h6>
+                      <h6 class="mb-1 fw-bold product-name">Souvenir lena cake</h6>
                       <div class="ratings mb-1 h6">
                         <i class="bi bi-star-fill text-warning"></i>
                         <i class="bi bi-star-fill text-warning"></i>
@@ -236,12 +236,12 @@
                       
                     </div>
                     <a href="product-details.php">
-                      <img src="assets/images/best-sellar/lena15.jpg" class="card-img-top" alt="Best Seller Teddy Bear" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
+                      <img src="assets/images/best-sellar/1.jpg" class="card-img-top" alt="Best Seller Souvenir" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
                     </a>
                   </div>
                   <div class="card-body">
                     <div class="product-info text-center">
-                      <h6 class="mb-1 fw-bold product-name">Teddy bear lena</h6>
+                      <h6 class="mb-1 fw-bold product-name">Souvenir lena</h6>
                       <div class="ratings mb-1 h6">
                         <i class="bi bi-star-fill text-warning"></i>
                         <i class="bi bi-star-fill text-warning"></i>
@@ -264,12 +264,12 @@
                       
                     </div>
                     <a href="product-details.php">
-                      <img src="assets/images/best-sellar/Lucife1.jpg" class="card-img-top" alt="Best Seller Teddy Bear" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
+                      <img src="assets/images/best-sellar/2.jpg" class="card-img-top" alt="Best Seller Souvenir" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
                     </a>
                   </div>
                   <div class="card-body">
                     <div class="product-info text-center">
-                      <h6 class="mb-1 fw-bold product-name">Teddy bear lucifer</h6>
+                      <h6 class="mb-1 fw-bold product-name">Souvenir lucifer</h6>
                       <div class="ratings mb-1 h6">
                         <i class="bi bi-star-fill text-warning"></i>
                         <i class="bi bi-star-fill text-warning"></i>
@@ -293,12 +293,12 @@
                       
                     </div>
                     <a href="product-details.php">
-                      <img src="assets/images/best-sellar/Snowball1.jpg" class="card-img-top" alt="Best Seller Teddy Bear" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
+                      <img src="assets/images/best-sellar/3.jpg" class="card-img-top" alt="Best Seller Souvenir" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
                     </a>
                   </div>
                   <div class="card-body">
                     <div class="product-info text-center">
-                      <h6 class="mb-1 fw-bold product-name">Teddy bear snowball</h6>
+                      <h6 class="mb-1 fw-bold product-name">Souvenir snowball</h6>
                       <div class="ratings mb-1 h6">
                         <i class="bi bi-star-fill text-warning"></i>
                         <i class="bi bi-star-fill text-warning"></i>
@@ -321,12 +321,12 @@
                       
                     </div>
                     <a href="product-details.php">
-                      <img src="assets/images/best-sellar/Stich2.jpg" class="card-img-top" alt="Best Seller Teddy Bear" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
+                      <img src="assets/images/best-sellar/4.jpg" class="card-img-top" alt="Best Seller Souvenir" style="height:220px;object-fit:cover;width:100%;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);background:#fff;">
                     </a>
                   </div>
                   <div class="card-body">
                     <div class="product-info text-center">
-                      <h6 class="mb-1 fw-bold product-name">Teddy bear stich</h6>
+                      <h6 class="mb-1 fw-bold product-name">Souvenir stich</h6>
                       <div class="ratings mb-1 h6">
                         <i class="bi bi-star-fill text-warning"></i>
                         <i class="bi bi-star-fill text-warning"></i>
@@ -641,7 +641,7 @@
     <section class="product-thumb-slider section-padding">
       <div class="container">
         <div class="text-center pb-3">
-          <h3 class="mb-0 h3 fw-bold">Why Choose Teddy Bear Shop?</h3>
+          <h3 class="mb-0 h3 fw-bold">Why Choose Souvenir Shop?</h3>
           <p class="mb-0 text-capitalize">Quality, variety, good price, fast delivery</p>
         </div>
         <div class="row row-cols-1 row-cols-lg-4 g-4">
@@ -706,13 +706,13 @@
             </div>
             <div class="col-lg-6">
               <div class="card-body">
-                <h3 class="fw-bold">New Features of Popular Teddy Bears</h3>
+                <h3 class="fw-bold">New Features of Popular Souvenirs</h3>
                 <ul class="list-group list-group-flush">
-                  <li class="list-group-item bg-transparent px-0">Many people think teddy bears are just toys, but that is not true anymore.</li>
-                  <li class="list-group-item bg-transparent px-0">Teddy bear shops are always creating new designs and following the latest trends.
+                  <li class="list-group-item bg-transparent px-0">Many people think Souvenirs are just toys, but that is not true anymore.</li>
+                  <li class="list-group-item bg-transparent px-0">Souvenir shops are always creating new designs and following the latest trends.
                   </li>
-                  <li class="list-group-item bg-transparent px-0">There are many types and styles of teddy bears for all ages and interests.</li>
-                  <li class="list-group-item bg-transparent px-0">From classic teddy bears to cute and modern ones – the choices are more fun and special than ever.</li>
+                  <li class="list-group-item bg-transparent px-0">There are many types and styles of Souvenirs for all ages and interests.</li>
+                  <li class="list-group-item bg-transparent px-0">From classic Souvenirs to cute and modern ones – the choices are more fun and special than ever.</li>
                 </ul>
                 <div class="buttons mt-4 d-flex flex-column flex-lg-row gap-3">
                   <a href="javascript:;" class="btn btn-lg btn-dark btn-ecomm px-5 py-3">Buy Now</a>
@@ -731,8 +731,8 @@
     <section class="section-padding">
       <div class="container">
         <div class="text-center pb-3">
-          <h3 class="mb-0 h3 fw-bold">Teddy Bear Brands</h3>
-          <p class="mb-0 text-capitalize">Choose your favorite teddy bear brand</p>
+          <h3 class="mb-0 h3 fw-bold">Souvenir Brands</h3>
+          <p class="mb-0 text-capitalize">Choose your favorite Souvenir brand</p>
         </div>
         <div class="brands">
           <div class="row row-cols-2 row-cols-lg-5 g-4">
@@ -812,7 +812,7 @@
               <div class="p-3 border rounded brand-box">
                 <div class="d-flex align-items-center">
                   <a href="javascript:;">
-                    <img src="assets/images/brands/Teddy_House.png" class="img-fluid" alt="">
+                    <img src="assets/images/brands/Souvenir_House.png" class="img-fluid" alt="">
                   </a>
                 </div>
               </div>
@@ -838,8 +838,8 @@
     <section class="cartegory-slider section-padding bg-section-2">
       <div class="container">
         <div class="text-center pb-3">
-          <h3 class="mb-0 h3 fw-bold">Teddy Bear Categories</h3>
-          <p class="mb-0 text-capitalize">Choose the type of teddy bear you want to buy</p>
+          <h3 class="mb-0 h3 fw-bold">Souvenir Categories</h3>
+          <p class="mb-0 text-capitalize">Choose the type of Souvenir you want to buy</p>
         </div>
         <div class="cartegory-box">
           <a href="shop-grid-type-4.html">
@@ -885,10 +885,10 @@
             <div class="card">
               <div class="card-body">
                 <div class="overflow-hidden">
-                  <img src="assets/images/categories/Teddy1.jpg" class="card-img-top rounded-0" alt="...">
+                  <img src="assets/images/categories/Souvenir1.jpg" class="card-img-top rounded-0" alt="...">
                 </div>
                 <div class="text-center">
-                  <h5 class="mb-1 cartegory-name mt-3 fw-bold">Teddy</h5>
+                  <h5 class="mb-1 cartegory-name mt-3 fw-bold">Souvenir</h5>
                   <h6 class="mb-0 product-number fw-bold">150 Products</h6>
                 </div>
               </div>
@@ -969,8 +969,8 @@
                       <p class="mb-0"><i class="bi bi-calendar me-2"></i>20 April, 2024</p>
                     </div>
                   </div>
-                  <h5 class="card-title fw-bold mt-3">Teddy bears – A gift that never goes out of style</h5>
-                  <p class="mb-0">Teddy bears have always been a sweet symbol of love and comfort. More than just a toy, a teddy bear brings a warm, cozy feeling that touches both children and adults alike. Whether it’s to say “I love you,” “I’m sorry,” or simply to let someone know you’re thinking of them – a teddy bear is the perfect gift. Soft, huggable, and full of meaning, it’s a lovely way to show you care.</p>
+                  <h5 class="card-title fw-bold mt-3">Souvenirs – A gift that never goes out of style</h5>
+                  <p class="mb-0">Souvenirs have always been a sweet symbol of love and comfort. More than just a toy, a Souvenir brings a warm, cozy feeling that touches both children and adults alike. Whether it’s to say “I love you,” “I’m sorry,” or simply to let someone know you’re thinking of them – a Souvenir is the perfect gift. Soft, huggable, and full of meaning, it’s a lovely way to show you care.</p>
                   <a href="blog-read.html" class="btn btn-outline-dark btn-ecomm mt-3">Read More</a>
                 </div>
               </div>
@@ -987,8 +987,8 @@
                       <p class="mb-0"><i class="bi bi-calendar me-2"></i>2 Aug, 2023</p>
                     </div>
                   </div>
-                  <h5 class="card-title fw-bold mt-3">Teddy Bears and Their Emotional Meaning</h5>
-                  <p class="mb-0">Teddy bears are more than just toys – they help reduce stress and bring a sense of comfort to their owners. For children, a teddy bear is a first friend that helps them develop feelings and learn how to care. For adults, teddy bears can be symbols of childhood memories or meaningful gifts to express feelings on special occasions..</p>
+                  <h5 class="card-title fw-bold mt-3">Souvenirs and Their Emotional Meaning</h5>
+                  <p class="mb-0">Souvenirs are more than just toys – they help reduce stress and bring a sense of comfort to their owners. For children, a Souvenir is a first friend that helps them develop feelings and learn how to care. For adults, Souvenirs can be symbols of childhood memories or meaningful gifts to express feelings on special occasions..</p>
                   <a href="blog-read.html" class="btn btn-outline-dark btn-ecomm mt-3">Read More</a>
                 </div>
               </div>
@@ -1005,13 +1005,13 @@
                       <p class="mb-0"><i class="bi bi-calendar me-2"></i>05 July, 2025</p>
                     </div>
                   </div>
-                  <h5 class="card-title fw-bold mt-3">Tips to Keep Your Teddy Bear Clean and Long-Lasting </h5>
-                  <p class="mb-0">To keep your teddy bear soft and looking like new, here are some simple care tips:
+                  <h5 class="card-title fw-bold mt-3">Tips to Keep Your Souvenir Clean and Long-Lasting </h5>
+                  <p class="mb-0">To keep your Souvenir soft and looking like new, here are some simple care tips:
                       Wash gently by hand, or use a laundry bag if using a washing machine.
                       Avoid hot water to protect the fabric fibers.
                       Dry in a cool, airy place – keep it out of direct sunlight.
-                      Use a mini vacuum or a soft brush to clean your teddy regularly and remove dust.
-                      With proper care, your teddy bear will stay cuddly and cute – just like the day you got it!
+                      Use a mini vacuum or a soft brush to clean your Souvenir regularly and remove dust.
+                      With proper care, your Souvenir will stay cuddly and cute – just like the day you got it!
 .</p>
                   <a href="blog-read.html" class="btn btn-outline-dark btn-ecomm mt-3">Read More</a>
                 </div>

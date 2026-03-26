@@ -35,8 +35,8 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?php echo $cat['id']; ?></td>
                     <td><?php echo htmlspecialchars($cat['name']); ?></td>
                     <td>
-                        <a href="edit.php?id=<?php echo $cat['id']; ?>" class="btn btn-sm btn-warning">Sửa</a>
-                        <a href="delete.php?id=<?php echo $cat['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc muốn xóa?');">Xóa</a>
+                        <a href="edit.php?id=<?php echo $cat['id']; ?>" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="delete.php?id=<?php echo $cat['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete?');">Delete</a>
                     </td>
                 </tr>
             <?php endforeach; ?>

@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role
 }
 include '../../config/database.php';
 $msg = '';
-// Xử lý POST trước khi include header
+// Process POST before including header
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name']);
     $price = floatval($_POST['price']);
@@ -15,18 +15,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $category_id = intval($_POST['category_id']);
     $created_at = date('Y-m-d H:i:s');
     $updated_at = $created_at;
-    // Xử lý thumbnail
+    // Process thumbnail
     $thumbnail = '';
     if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
         $ext = pathinfo($_FILES['thumbnail']['name'], PATHINFO_EXTENSION);
         $thumbnail = 'thumb_' . time() . '_' . rand(1000,9999) . '.' . $ext;
         move_uploaded_file($_FILES['thumbnail']['tmp_name'], '../../assets/images/product-images/' . $thumbnail);
     }
-    // Thêm sản phẩm
+    // Add product
     $stmt = $conn->prepare('INSERT INTO products (name, price, descriptions, thumbnail, stock, category_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([$name, $price, $descriptions, $thumbnail, $stock, $category_id, $created_at, $updated_at]);
     $product_id = $conn->lastInsertId();
-    // Xử lý nhiều ảnh phụ
+    // Process additional images
     if (!empty($_FILES['images']['name'][0])) {
         foreach ($_FILES['images']['name'] as $i => $img_name) {
             if ($_FILES['images']['error'][$i] === UPLOAD_ERR_OK) {
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: index.php?msg=Product added successfully.');
     exit();
 }
-// Lấy danh sách danh mục
+// Get category list
 $cat_stmt = $conn->query('SELECT * FROM categories ORDER BY name ASC');
 $categories = $cat_stmt->fetchAll(PDO::FETCH_ASSOC);
 include '../admin_header.php';

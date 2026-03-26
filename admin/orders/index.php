@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role
 }
 include '../admin_header.php';
 include '../../config/database.php';
-// Xử lý cập nhật trạng thái đơn hàng
+// Process order status update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_id'], $_POST['status'])) {
   $stmt = $conn->prepare('UPDATE orders SET status = ? WHERE id = ?');
   $stmt->execute([$_POST['status'], $_POST['order_id']]);
@@ -27,6 +27,26 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <div class="container mt-4">
     <h2 class="mb-4">Manage Orders</h2>
+    
+    <?php if (isset($_SESSION['success_message'])): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <?php 
+                echo $_SESSION['success_message']; 
+                unset($_SESSION['success_message']);
+            ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['error_message'])): ?>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <?php 
+                echo $_SESSION['error_message']; 
+                unset($_SESSION['error_message']);
+            ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
     <table class="table table-bordered table-striped">
         <thead>
             <tr>
@@ -73,7 +93,3 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </table>
 </div>
 <?php include '../admin_footer.php'; ?>
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_id'], $_POST['status'])) {
-  $stmt = $conn->prepare('UPDATE orders SET status = ? WHERE id = ?');
-  $stmt->execute([$_POST['status'], $_POST['order_id']]);
-}

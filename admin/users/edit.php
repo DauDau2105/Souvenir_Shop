@@ -13,7 +13,7 @@ if ($id <= 0) {
     exit();
 }
 
-// Lấy thông tin user
+// Get user info
 $stmt = $conn->prepare('SELECT * FROM users WHERE id = ?');
 $stmt->execute([$id]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -22,16 +22,34 @@ if (!$user) {
     exit();
 }
 
-// Xử lý cập nhật
+// Process update
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $role = trim($_POST['role'] ?? 'user');
+    $password = $_POST['password'] ?? '';
     if ($name && $email) {
-        $stmt = $conn->prepare('UPDATE users SET name = ?, email = ?, role = ? WHERE id = ?');
-        $stmt->execute([$name, $email, $role, $id]);
-        header('Location: index.php?updated=1');
-        exit();
+        $stmt = $conn->prepare('SELECT id FROM users WHERE email = ? AND id != ?');
+        $stmt->execute([$email, $id]);
+        if ($stmt->fetch()) {
+            $error = 'Email is already in use by another account.';
+        } else {
+            $query = 'UPDATE users SET name = ?, email = ?, role = ?';
+            $params = [$name, $email, $role];
+            if (!empty($password)) {
+                $query .= ', password = ?';
+                $params[] = password_hash($password, PASSWORD_DEFAULT);
+            }
+            $query .= ' WHERE id = ?';
+            $params[] = $id;
+            
+            $stmt = $conn->prepare($query);
+            $stmt->execute($params);
+            
+            $_SESSION['success_message'] = "User updated successfully!";
+            header('Location: index.php');
+            exit();
+        }
     } else {
         $error = 'Please enter complete information.';
     }
@@ -45,12 +63,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
     <form method="post">
         <div class="mb-3">
-            <label class="form-label">Name</label>
+            <label class="form-label">Name *</label>
             <input type="text" name="name" class="form-control" value="<?php echo htmlspecialchars($user['name']); ?>" required>
         </div>
         <div class="mb-3">
-            <label class="form-label">Email</label>
+            <label class="form-label">Email *</label>
             <input type="email" name="email" class="form-control" value="<?php echo htmlspecialchars($user['email']); ?>" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">New Password <small class="text-muted">(Leave empty to keep current password)</small></label>
+            <input type="password" name="password" class="form-control">
         </div>
         <div class="mb-3">
             <label class="form-label">Role</label>
@@ -59,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <option value="admin" <?php if ($user['role'] == 'admin') echo 'selected'; ?>>Admin</option>
             </select>
         </div>
-        <button type="submit" class="btn btn-primary">Update</button>
+        <button type="submit" class="btn btn-warning">Update</button>
         <a href="index.php" class="btn btn-secondary">Back</a>
     </form>
 </div>

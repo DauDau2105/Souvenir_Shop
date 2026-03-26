@@ -13,14 +13,14 @@
   <link href="assets/css/style.css" rel="stylesheet">
   <link href="assets/css/dark-theme.css" rel="stylesheet">
   <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.css">
-  <title>HB - The Teddy Shop</title>
+  <title>DD - The Souvenir Shop</title>
 </head>
 
 <body>
   
   <header class="top-header">
     <nav class="navbar navbar-expand-xl w-100 navbar-dark container gap-3">
-      <a class="navbar-brand d-none d-xl-inline" href="index.php"><img src="assets/images/logo/hb.png" class="logo-img" alt=""></a>
+      <a class="navbar-brand d-none d-xl-inline" href="index.php"><img src="assets/images/logo/dau.jpg" class="logo-img" alt=""></a>
       <a class="mobile-menu-btn d-inline d-xl-none" href="javascript:;" data-bs-toggle="offcanvas"
         data-bs-target="#offcanvasNavbar">
         <i class="bi bi-list"></i>
@@ -76,6 +76,9 @@
         <?php if (isset($_SESSION['user_id'])): ?>
           <li class="nav-item">
             <a class="nav-link" href="account-profile.php">My Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/WEB/logout.php">Logout</a>
           </li>
         <?php else: ?>
           <li class="nav-item">

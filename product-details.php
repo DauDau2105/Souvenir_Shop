@@ -14,7 +14,7 @@ if (isset($_GET['id'])) {
         $img_stmt = $conn->prepare("SELECT image_url FROM product_images WHERE product_id = ?");
         $img_stmt->execute([$id]);
         $product_images = $img_stmt->fetchAll(PDO::FETCH_COLUMN);
-        // Lấy các sản phẩm cùng danh mục, loại trừ sản phẩm hiện tại
+        // Get products in the same category, excluding the current product
         $cat_stmt = $conn->prepare("SELECT * FROM products WHERE category_id = ? AND id != ? LIMIT 10");
         $cat_stmt->execute([$product['category_id'], $id]);
         $similar_products = $cat_stmt->fetchAll(PDO::FETCH_ASSOC);

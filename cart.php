@@ -3,7 +3,7 @@
 session_start();
 include 'header.php';
 
-// Xử lý cập nhật số lượng
+// Process quantity update
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['update_qty']) && isset($_POST['product_id'])) {
         $pid = intval($_POST['product_id']);

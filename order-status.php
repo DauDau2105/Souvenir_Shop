@@ -3,7 +3,7 @@ session_start();
 include 'header.php';
 include_once 'config/database.php';
 
-// Lấy user_id từ session
+// Get user_id from session
 $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
 if (!$user_id) {
     echo '<div class="container py-5"><div class="alert alert-warning">You need to login to view order status.</div></div>';
@@ -11,7 +11,7 @@ if (!$user_id) {
     exit;
 }
 
-// Lấy danh sách đơn hàng của user
+// Get user's order list
 $stmt = $conn->prepare('SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC');
 $stmt->execute([$user_id]);
 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -48,14 +48,14 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php 
                   $status = $order['status'];
                   if ($status === 'Preparing your order') echo 'Preparing your order';
-                  elseif ($status === 'Đã gửi hàng') echo 'Shipped';
-                  elseif ($status === 'Đang vận chuyển') echo 'Shipping';
-                  elseif ($status === 'Giao hàng thành công') echo 'Delivered';
-                  elseif ($status === 'Đã hủy') echo 'Cancelled';
+                  elseif ($status === 'Shipped') echo 'Shipped';
+                  elseif ($status === 'Shipping') echo 'Shipping';
+                  elseif ($status === 'Delivered') echo 'Delivered';
+                  elseif ($status === 'Cancelled') echo 'Cancelled';
                   else echo htmlspecialchars($status);
                 ?>
               </span></td>
-              <td><?php echo number_format($order['total'],0,',','.'); ?>₫</td>
+              <td>$<?php echo number_format($order['total'], 2); ?></td>
               <td><?php echo htmlspecialchars($order['created_at']); ?></td>
             </tr>
             <?php endforeach; ?>

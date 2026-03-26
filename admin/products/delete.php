@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role
 include '../../config/database.php';
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($id > 0) {
-    // Xóa ảnh phụ
+    // Delete additional images
     $img_stmt = $conn->prepare('SELECT image_url FROM product_images WHERE product_id=?');
     $img_stmt->execute([$id]);
     $imgs = $img_stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -18,14 +18,14 @@ if ($id > 0) {
         }
     }
     $conn->prepare('DELETE FROM product_images WHERE product_id=?')->execute([$id]);
-    // Xóa thumbnail
+    // Delete thumbnail
     $stmt = $conn->prepare('SELECT thumbnail FROM products WHERE id=?');
     $stmt->execute([$id]);
     $thumb = $stmt->fetchColumn();
     if ($thumb && file_exists('../../assets/images/product-images/' . $thumb)) {
         unlink('../../assets/images/product-images/' . $thumb);
     }
-    // Xóa sản phẩm
+    // Delete product
     $conn->prepare('DELETE FROM products WHERE id=?')->execute([$id]);
     header('Location: index.php?msg=The product was deleted');
     exit();

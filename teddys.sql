@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `teddys`
+-- Database: `Souvenirs`
 --
 
 -- --------------------------------------------------------
@@ -37,7 +37,7 @@ CREATE TABLE `categories` (
 --
 
 INSERT INTO `categories` (`id`, `name`) VALUES
-(1, 'Teddy'),
+(1, 'Souvenir'),
 (8, 'Bear'),
 (9, 'SnowBall'),
 (10, 'Stitch'),
@@ -145,15 +145,15 @@ INSERT INTO `products` (`id`, `name`, `price`, `descriptions`, `thumbnail`, `sto
 (7, 'Jigglypuff', 80.00, 'his Jigglypuff plush is soft, round, and very cute. It looks like the singing Pokémon from the Pokémon series. A fun gift for kids and fans who love Jigglypuff!', 'thumb_1754375638_9702.jpg', 45, 12, '2025-08-05 08:33:58', '2025-08-06 11:27:20'),
 (8, 'Mew', 90.00, 'This Mew plush is soft and very cute. It looks like the rare and magical Pokémon. A great gift for kids and Pokémon fans to cuddle and enjoy!', 'thumb_1754375672_6005.jpg', 100, 12, '2025-08-05 08:34:32', '2025-08-06 11:20:53'),
 (9, 'Togepi', 50.00, 'This Togepi plush is soft and cute. It looks like the happy Pokémon character with a shell. Perfect for kids and Pokémon fans to hug and collect!', 'thumb_1754375703_1463.jpg', 80, 12, '2025-08-05 08:35:03', '2025-08-06 11:18:51'),
-(10, 'SnowBall', 110.00, 'The SnowBall teddy bear is made from super soft material and has a round, cute design just like a little snowball. It’s the perfect choice for cuddling and makes a great gift for all ages!', 'thumb_1754376592_4607.jpg', 200, 9, '2025-08-05 08:49:52', '2025-08-06 11:06:49'),
+(10, 'SnowBall', 110.00, 'The SnowBall Souvenir is made from super soft material and has a round, cute design just like a little snowball. It’s the perfect choice for cuddling and makes a great gift for all ages!', 'thumb_1754376592_4607.jpg', 200, 9, '2025-08-05 08:49:52', '2025-08-06 11:06:49'),
 (11, 'Pikachu', 50.00, 'This Pikachu plush is soft and cuddly. It looks like the popular character from Pokémon. A perfect gift for kids and Pokémon fans to hug and play with!', 'thumb_1754376633_8664.jpg', 45, 12, '2025-08-05 08:50:24', '2025-08-06 11:15:26'),
 (12, 'Judy', 78.00, 'These plush toys are soft and nice. They look like Judy and Nick, the fun characters from the movie Zootopia. Perfect gifts for kids and fans who love the movie!', 'thumb_1754376703_1887.jpg', 10, 13, '2025-08-05 08:51:43', '2025-08-06 11:13:26'),
 (13, 'Nick&Judy', 110.00, 'These plush toys are soft and nice. They look like Judy and Nick, the fun characters from the movie Zootopia. Perfect gifts for kids and fans who love the movie!', 'thumb_1754376748_3090.jpg', 20, 13, '2025-08-05 08:52:28', '2025-08-06 11:13:44'),
 (14, 'Stitch', 32.00, 'This set has two soft and cuddly Stitch plush toys. They look like the funny and friendly character from the Disney movie. Perfect for kids and fans who love Stitch!', 'thumb_1754376821_4891.jpg', 50, 10, '2025-08-05 08:53:41', '2025-08-06 11:09:43'),
 (15, 'Stitch', 40.00, 'This Stitch plush is soft and cuddly. It looks like the funny and friendly character from the Disney movie. It is a perfect gift for kids and fans who love Stitch!', 'thumb_1754376837_4328.jpg', 50, 10, '2025-08-05 08:53:57', '2025-08-06 11:08:23'),
 (16, 'Stitch', 50.00, 'This Stitch plush is soft and very cute. It looks like the funny character from the Disney movie. It is great for kids and Stitch fans as a gift or for hugging.', 'thumb_1754471465_8968.jpg', 50, 10, '2025-08-05 08:54:11', '2025-08-06 11:11:38'),
-(17, 'SnowBall Carrot', 110.00, 'The SnowBall Carrot teddy bear features a cute design with a small, charming carrot. It’s soft and cuddly, perfect for anyone who loves teddy bears and adorable styles!', 'thumb_1754376911_2841.jpg', 45, 9, '2025-08-05 08:55:11', '2025-08-06 11:05:03'),
-(18, 'Squirtle', 30.00, 'The soft Squirtle teddy bear comes in a perfect size and is designed just like the famous cartoon character. It’s an ideal gift for Pokémon fans and anyone who loves cute toys!', 'thumb_1754376956_4278.jpg', 20, 12, '2025-08-05 08:55:56', '2025-08-06 11:03:38'),
+(17, 'SnowBall Carrot', 110.00, 'The SnowBall Carrot Souvenir features a cute design with a small, charming carrot. It’s soft and cuddly, perfect for anyone who loves Souvenirs and adorable styles!', 'thumb_1754376911_2841.jpg', 45, 9, '2025-08-05 08:55:11', '2025-08-06 11:05:03'),
+(18, 'Squirtle', 30.00, 'The soft Squirtle Souvenir comes in a perfect size and is designed just like the famous cartoon character. It’s an ideal gift for Pokémon fans and anyone who loves cute toys!', 'thumb_1754376956_4278.jpg', 20, 12, '2025-08-05 08:55:56', '2025-08-06 11:03:38'),
 (19, 'We Are Bear', 110.00, 'hfedub', 'thumb_1754376997_5616.jpg', 50, 11, '2025-08-05 08:56:37', '2025-08-06 11:00:13'),
 (20, 'We Are Bear', 110.00, 'drgvdxcgv', 'thumb_1754377009_7351.jpg', 50, 11, '2025-08-05 08:56:49', '2025-08-06 11:01:43'),
 (21, 'We Are Bear', 110.00, 'gvxdcvgxdc', 'thumb_1754377021_5814.jpg', 50, 11, '2025-08-05 08:57:01', '2025-08-06 10:59:10'),
